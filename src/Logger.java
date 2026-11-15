@@ -21,11 +21,7 @@ public class Logger {
         level = Objects.requireNonNull(newLevel, "Log level cannot be null");
     }
 
-    public static void setFormat(String newFormat) {
-        Formatter.setFormat(newFormat);
-    }
-
-    public void log(LogLevel messageLevel, String message) {
+    public void log(LogLevel messageLevel, String message, Object... args) {
         Objects.requireNonNull(messageLevel, "Message level cannot be null");
         Objects.requireNonNull(message, "Message cannot be null");
 
@@ -33,23 +29,23 @@ public class Logger {
             return;
         }
 
-        String line = formatter.format(messageLevel, name, message);
+        String line = formatter.format(messageLevel, name, message, args);
         sink.write(line);
     }
 
-    public void trace(String message) {
-        log(LogLevel.TRACE, message);
+    public void trace(String message, Object... args) {
+        log(LogLevel.TRACE, message, args);
     }
 
-    public void info(String message) {
-        log(LogLevel.INFO, message);
+    public void info(String message, Object... args) {
+        log(LogLevel.INFO, message, args);
     }
 
-    public void warn(String message) {
-        log(LogLevel.WARN, message);
+    public void warn(String message, Object... args) {
+        log(LogLevel.WARN, message, args);
     }
 
-    public void error(String message) {
-        log(LogLevel.ERROR, message);
+    public void error(String message, Object... args) {
+        log(LogLevel.ERROR, message, args);
     }
 }
