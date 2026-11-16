@@ -1,3 +1,5 @@
+package logging;
+
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;

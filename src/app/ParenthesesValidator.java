@@ -1,3 +1,7 @@
+package app;
+
+import logging.Logger;
+
 import java.util.Objects;
 
 public class ParenthesesValidator {
@@ -8,7 +12,7 @@ public class ParenthesesValidator {
     }
 
     public ParenthesesValidator(Logger logger) {
-        this.logger = Objects.requireNonNull(logger, "Logger cannot be null");
+        this.logger = Objects.requireNonNull(logger, "logging.Logger cannot be null");
     }
 
     public boolean isValid(String input) {

@@ -1,3 +1,5 @@
+package logging;
+
 import java.util.Objects;
 
 public class Logger {
@@ -12,8 +14,8 @@ public class Logger {
     }
 
     public Logger(String name, Formatter formatter, ConsoleSink sink) {
-        this.name = Objects.requireNonNull(name, "Logger name cannot be null");
-        this.formatter = Objects.requireNonNull(formatter, "Formatter cannot be null");
+        this.name = Objects.requireNonNull(name, "logging.Logger name cannot be null");
+        this.formatter = Objects.requireNonNull(formatter, "logging.Formatter cannot be null");
         this.sink = Objects.requireNonNull(sink, "Sink cannot be null");
     }
 
