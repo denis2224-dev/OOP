@@ -1,16 +1,13 @@
 package app;
 
+import agent.Agent;
 import logging.ConsoleSink;
 import logging.Formatter;
 import logging.LogLevel;
 import logging.Logger;
 
-import agent.LMResponse;
-import agent.LMStudioClient;
-import agent.Message;
-
 import java.io.IOException;
-import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -44,25 +41,41 @@ public class Main {
             return;
         }
 
-        LMStudioClient client =
-                new LMStudioClient("http://localhost:1234", args[0]);
-
-        List<Message> messages = List.of(
-                new Message("user", "Say hi in five words.")
+        Agent agent = new Agent(
+                "Darth Vader",
+                "You are a Sith Lord.",
+                args[0]
         );
 
-        try {
-            LMResponse response = client.send(messages);
+        try (Scanner input = new Scanner(System.in)) {
+            while (true) {
+                System.out.print("You> ");
 
-            demoLogger.info("Answer: %", response.getAnswer());
-            demoLogger.info("Prompt tokens: %", response.getPromptTokens());
-            demoLogger.info("Completion tokens: %", response.getCompletionTokens());
-            demoLogger.info("Elapsed seconds: %", response.getElapsedSeconds());
-        } catch (IOException e) {
-            demoLogger.error("LM Studio request failed: %", e.toString());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            demoLogger.error("LM Studio request was interrupted");
+                if (!input.hasNextLine()) {
+                    break;
+                }
+
+                String userMessage = input.nextLine().trim();
+
+                if (userMessage.equalsIgnoreCase("quit")) {
+                    break;
+                }
+
+                if (userMessage.isEmpty()) {
+                    continue;
+                }
+
+                try {
+                    String answer = agent.chat(userMessage);
+                    System.out.println("Agent> " + answer);
+                } catch (IOException e) {
+                    demoLogger.error("Chat request failed: %", e.toString());
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    demoLogger.error("Chat request was interrupted");
+                    break;
+                }
+            }
         }
     }
 }
