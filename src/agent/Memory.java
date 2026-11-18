@@ -23,7 +23,7 @@ public class Memory {
         return new Memory(10);
     }
 
-    public void addExchange(String userText, String assistantText) {
+    public boolean addExchange(String userText, String assistantText) {
         Message userMessage = new Message("user", userText);
         Message assistantMessage = new Message("assistant", assistantText);
 
@@ -32,7 +32,9 @@ public class Memory {
 
         if (messages.size() > capacity * 2) {
             messages.subList(0, 2).clear();
+            return true;
         }
+        return false;
     }
 
     public List<Message> getMessages() {

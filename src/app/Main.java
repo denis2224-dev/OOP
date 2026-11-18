@@ -42,11 +42,13 @@ public class Main {
             return;
         }
 
+        Logger agentLogger = new Logger("Agent", sharedFormatter, sharedSink);
         Agent agent = new Agent(
                 "Darth Vader",
                 "You are a Sith Lord.",
                 args[0],
-                Memory.tier1()
+                Memory.tier1(),
+                agentLogger
         );
 
         try (Scanner input = new Scanner(System.in)) {
@@ -71,10 +73,10 @@ public class Main {
                     String answer = agent.chat(userMessage);
                     System.out.println("Agent> " + answer);
                 } catch (IOException e) {
-                    demoLogger.error("Chat request failed: %", e.toString());
+                    agentLogger.error("Chat request failed: %", e.toString());
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    demoLogger.error("Chat request was interrupted");
+                    agentLogger.error("Chat request was interrupted");
                     break;
                 }
             }
