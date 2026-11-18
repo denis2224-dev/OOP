@@ -1,6 +1,7 @@
 package app;
 
 import agent.Agent;
+import agent.Memory;
 import logging.ConsoleSink;
 import logging.Formatter;
 import logging.LogLevel;
@@ -44,7 +45,8 @@ public class Main {
         Agent agent = new Agent(
                 "Darth Vader",
                 "You are a Sith Lord.",
-                args[0]
+                args[0],
+                Memory.tier1()
         );
 
         try (Scanner input = new Scanner(System.in)) {
