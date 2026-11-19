@@ -55,12 +55,18 @@ public class Main {
             return;
         }
 
+        System.out.println();
+        System.out.println("YOU MAY CHAT WITH THE AGENT: ");
+
         Logger agentLogger = new Logger("Agent", sharedFormatter, sharedSink);
         Agent agent = new Agent(
-                "Darth Vader",
-                "You are a Sith Lord.",
+                "Daniela",
+                "You are my girlfriend and you're mad at me. Talk very little. " +
+                        "Reply in 1 to 6 words. Sound dry, annoyed, and distant. " +
+                        "No exclamation points or emojis. Don't ask questions. " +
+                        "Examples: \"Fine.\", \"Whatever.\", \"I'm not mad.\", \"You know why.\", \"Okay.\"",
                 args[0],
-                Memory.tier1(),
+                Memory.tier3(),
                 agentLogger
         );
 
