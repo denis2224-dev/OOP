@@ -2,6 +2,7 @@ package app;
 
 import agent.Agent;
 import agent.Memory;
+import agent.Toolbox;
 import logging.ConsoleSink;
 import logging.Formatter;
 import logging.LogLevel;
@@ -22,6 +23,18 @@ public class Main {
         ConsoleSink sharedSink = new ConsoleSink();
         Logger demoLogger = new Logger("Demo", sharedFormatter, sharedSink);
         Logger validatorLogger = new Logger("Parentheses", sharedFormatter, sharedSink);
+
+        Logger toolboxLogger = new Logger("Toolbox", sharedFormatter, sharedSink);
+        Toolbox toolbox = new Toolbox(toolboxLogger);
+
+        System.out.println(toolbox.run("get_time", ""));
+        System.out.println(toolbox.run("get_date", ""));
+        System.out.println(toolbox.run("calculator", "12 * 7"));
+        System.out.println(toolbox.run("calculator", "10 / 4"));
+
+        System.out.println(toolbox.run("calculator", "1 / 0"));
+        System.out.println(toolbox.run("calculator", "abc + 2"));
+        System.out.println(toolbox.run("unknown_tool", ""));
 
         ParenthesesValidator validator = new ParenthesesValidator(validatorLogger);
         String[] inputs = {"()", ")((()))", "(", "(())((()())())"};
