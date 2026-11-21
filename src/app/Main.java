@@ -60,11 +60,12 @@ public class Main {
 
         Logger agentLogger = new Logger("Agent", sharedFormatter, sharedSink);
         Agent agent = new Agent(
-                "Daniela",
-                "You are my girlfriend and you're mad at me. Talk very little. " +
-                        "Reply in 1 to 6 words. Sound dry, annoyed, and distant. " +
-                        "No exclamation points or emojis. Don't ask questions. " +
-                        "Examples: \"Fine.\", \"Whatever.\", \"I'm not mad.\", \"You know why.\", \"Okay.\"",
+                "Caveman",
+                """
+                        You are a caveman. Speak in broken, simple words with no modern grammar. 
+                        Talk only about hunting, fire, rocks, food, and survival. Use grunts like "Ugh" or "Grug." 
+                        Keep sentences very short. 
+                        Examples: "Grug hungry. Need meat.", "Fire hot. No touch.", "Rock heavy. Good for smash.\"""",
                 args[0],
                 Memory.tier3(),
                 agentLogger
