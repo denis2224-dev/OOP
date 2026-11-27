@@ -1,3 +1,7 @@
+package logging.format;
+
+import logging.LogLevel;
+
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 

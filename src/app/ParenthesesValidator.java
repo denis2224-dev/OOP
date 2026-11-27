@@ -1,3 +1,7 @@
+package app;
+
+import logging.Logger;
+
 import java.util.Objects;
 
 public class ParenthesesValidator {

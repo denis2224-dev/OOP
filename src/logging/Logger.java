@@ -1,3 +1,8 @@
+package logging;
+
+import logging.format.Formatter;
+import logging.sink.Sink;
+
 import java.util.Objects;
 
 public class Logger {

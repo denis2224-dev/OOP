@@ -1,3 +1,5 @@
+package logging.sink;
+
 import java.util.List;
 
 public class MultiSink implements Sink {

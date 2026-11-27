@@ -1,3 +1,5 @@
+package logging;
+
 import java.util.concurrent.ThreadLocalRandom;
 
 public enum LogLevel {

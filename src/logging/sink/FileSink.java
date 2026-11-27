@@ -1,3 +1,5 @@
+package logging.sink;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;

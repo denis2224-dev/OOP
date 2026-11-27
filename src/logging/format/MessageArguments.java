@@ -1,3 +1,5 @@
+package logging.format;
+
 final class MessageArguments {
     private MessageArguments() {
     }
