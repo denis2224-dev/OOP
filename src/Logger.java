@@ -5,13 +5,9 @@ public class Logger {
 
     private final String name;
     private final Formatter formatter;
-    private final ConsoleSink sink;
+    private final Sink sink;
 
-    public Logger(String name) {
-        this(name, new Formatter(), new ConsoleSink());
-    }
-
-    public Logger(String name, Formatter formatter, ConsoleSink sink) {
+    public Logger(String name, Formatter formatter, Sink sink) {
         this.name = Objects.requireNonNull(name, "Logger name cannot be null");
         this.formatter = Objects.requireNonNull(formatter, "Formatter cannot be null");
         this.sink = Objects.requireNonNull(sink, "Sink cannot be null");

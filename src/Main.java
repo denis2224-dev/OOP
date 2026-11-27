@@ -1,15 +1,19 @@
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
         Logger.setLevel(LogLevel.TRACE);
         Formatter.setFormat("[%l] %n: %m | %r");
 
-        Logger standalone = new Logger("Standalone");
-        standalone.info("Default logger ready");
+        Formatter formatter = new Formatter();
+        Sink console = new ConsoleSink();
+        Sink both = new MultiSink(List.of(console, new FileSink("app.log")));
 
-        Formatter sharedFormatter = new Formatter();
-        ConsoleSink sharedSink = new ConsoleSink();
-        Logger demoLogger = new Logger("Demo", sharedFormatter, sharedSink);
-        Logger validatorLogger = new Logger("Parentheses", sharedFormatter, sharedSink);
+        Logger standalone = new Logger("Standalone", formatter, console);
+        standalone.info("Console logger ready");
+
+        Logger demoLogger = new Logger("Demo", formatter, both);
+        Logger validatorLogger = new Logger("Parentheses", formatter, both);
 
         ParenthesesValidator validator = new ParenthesesValidator(validatorLogger);
         String[] inputs = {"()", ")((()))", "(", "(())((()())())"};

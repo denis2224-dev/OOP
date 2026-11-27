@@ -3,10 +3,6 @@ import java.util.Objects;
 public class ParenthesesValidator {
     private final Logger logger;
 
-    public ParenthesesValidator() {
-        this(new Logger("Parentheses"));
-    }
-
     public ParenthesesValidator(Logger logger) {
         this.logger = Objects.requireNonNull(logger, "Logger cannot be null");
     }
