@@ -3,17 +3,16 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         Logger.setLevel(LogLevel.TRACE);
-        Formatter.setFormat("[%l] %n: %m | %r");
 
-        Formatter formatter = new Formatter();
+        Formatter patternFormatter = new PatternFormatter("[%l] %n: %m | %r");
         Sink console = new ConsoleSink();
         Sink both = new MultiSink(List.of(console, new FileSink("app.log")));
 
-        Logger standalone = new Logger("Standalone", formatter, console);
+        Logger standalone = new Logger("Standalone", patternFormatter, console);
         standalone.info("Console logger ready");
 
-        Logger demoLogger = new Logger("Demo", formatter, both);
-        Logger validatorLogger = new Logger("Parentheses", formatter, both);
+        Logger demoLogger = new Logger("Demo", patternFormatter, both);
+        Logger validatorLogger = new Logger("Parentheses", patternFormatter, both);
 
         ParenthesesValidator validator = new ParenthesesValidator(validatorLogger);
         String[] inputs = {"()", ")((()))", "(", "(())((()())())"};
@@ -28,5 +27,8 @@ public class Main {
         for (String input : inputs) {
             validator.isValid(input);
         }
+
+        Logger jsonLogger = new Logger("JsonDemo", new JsonFormatter(), both);
+        jsonLogger.info("Checked %: \"yes\"\nPath: C:\\temp", "input");
     }
 }
