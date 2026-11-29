@@ -6,20 +6,16 @@ import logging.sink.Sink;
 import java.util.Objects;
 
 public class Logger {
-    private static LogLevel level = LogLevel.INFO;
-
     private final String name;
+    private final LogLevel level;
     private final Formatter formatter;
     private final Sink sink;
 
-    public Logger(String name, Formatter formatter, Sink sink) {
+    public Logger(String name, LogLevel level, Formatter formatter, Sink sink) {
         this.name = Objects.requireNonNull(name, "Logger name cannot be null");
+        this.level = Objects.requireNonNull(level, "Log level cannot be null");
         this.formatter = Objects.requireNonNull(formatter, "Formatter cannot be null");
         this.sink = Objects.requireNonNull(sink, "Sink cannot be null");
-    }
-
-    public static void setLevel(LogLevel newLevel) {
-        level = Objects.requireNonNull(newLevel, "Log level cannot be null");
     }
 
     public void log(LogLevel messageLevel, String message, Object... args) {

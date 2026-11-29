@@ -1,30 +1,36 @@
 package app;
 
-import logging.LogLevel;
+import config.Config;
 import logging.Logger;
-import logging.format.Formatter;
-import logging.format.JsonFormatter;
-import logging.format.PatternFormatter;
-import logging.sink.ConsoleSink;
-import logging.sink.FileSink;
-import logging.sink.MultiSink;
-import logging.sink.Sink;
+import logging.LoggerFactory;
 
-import java.util.List;
+import java.io.IOException;
+import java.nio.file.NoSuchFileException;
 
 public class Main {
     public static void main(String[] args) {
-        Logger.setLevel(LogLevel.TRACE);
+        if (args.length != 1) {
+            System.err.println("Usage: java app.Main <config-file>");
+            System.exit(1);
+            return;
+        }
 
-        Formatter patternFormatter = new PatternFormatter("[%l] %n: %m | %r");
-        Sink console = new ConsoleSink();
-        Sink both = new MultiSink(List.of(console, new FileSink("app.log")));
+        Config config;
+        try {
+            config = Config.load(args[0]);
+        } catch (NoSuchFileException exception) {
+            System.err.println("ERROR: Config file does not exist: " + args[0]);
+            System.exit(1);
+            return;
+        } catch (IOException exception) {
+            System.err.println("ERROR: Could not read config: " + exception.getMessage());
+            System.exit(1);
+            return;
+        }
 
-        Logger standalone = new Logger("Standalone", patternFormatter, console);
-        standalone.info("Console logger ready");
-
-        Logger demoLogger = new Logger("Demo", patternFormatter, both);
-        Logger validatorLogger = new Logger("Parentheses", patternFormatter, both);
+        LoggerFactory factory = new LoggerFactory(config);
+        Logger demoLogger = factory.create("Demo");
+        Logger validatorLogger = factory.create("Parentheses");
 
         ParenthesesValidator validator = new ParenthesesValidator(validatorLogger);
         String[] inputs = {"()", ")((()))", "(", "(())((()())())"};
@@ -39,8 +45,5 @@ public class Main {
         for (String input : inputs) {
             validator.isValid(input);
         }
-
-        Logger jsonLogger = new Logger("JsonDemo", new JsonFormatter(), both);
-        jsonLogger.info("Checked %: \"yes\"\nPath: C:\\temp", "input");
     }
 }
