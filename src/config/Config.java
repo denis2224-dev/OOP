@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 public final class Config {
     private final Map<String, String> values;
@@ -49,5 +50,9 @@ public final class Config {
 
     public String getOr(String key, String defaultValue) {
         return values.getOrDefault(key, defaultValue);
+    }
+
+    public Set<Map.Entry<String, String>> entries() {
+        return values.entrySet();
     }
 }
